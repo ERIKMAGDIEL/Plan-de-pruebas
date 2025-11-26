@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan de Pruebas - App Gestión Dormitorios HVU-ULV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Documento de Plan de Pruebas para la Aplicación Móvil Gestión Dormitorios HVU-ULV">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            padding: 2rem 10%;
+            line-height: 1.6;
+            color: #222;
+        }
+        h1, h2, h3, h4 {
+            color: #222;
+            margin-top: 2rem;
+        }
+        h1 {
+            text-align: center;
+        }
+        .section-title {
+            margin-top: 2.5rem;
+            font-size: 1.7rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            margin: 1.5rem 0;
+        }
+        th, td {
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+        th {
+            background: #e8e8e8;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+        }
+        .note {
+            font-size: .9rem;
+            color: #444;
+        }
+        hr {
+            margin: 2.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Plan de Pruebas</h1>
+<p style="text-align:center;"><strong>Aplicación Móvil Gestión Dormitorios HVU-ULV</strong></p>
+<p style="text-align:center;">Versión del Documento: 1.0</p>
+<p style="text-align:center;">Plataformas: Android e iOS</p>
+
+<hr>
+
+<h2 class="section-title">1. Introducción</h2>
+
+<h3>1.1 Propósito</h3>
+<p>
+Este documento define el plan de pruebas para la aplicación móvil <strong>Gestión Dormitorios HVU-ULV</strong>. 
+Incluye el alcance, estrategia, niveles de prueba, criterios de aceptación, ambientes requeridos y lineamientos para la gestión de defectos.
+Su propósito es asegurar que la aplicación funcione correctamente en dispositivos Android e iOS.
+</p>
+
+<h3>1.2 Descripción del Proyecto</h3>
+<p>
+La aplicación permite gestionar actividades internas del Hogar de Varones Universitarios, incluyendo asistencia por QR, 
+evaluaciones de limpieza, reportes disciplinarios, amonestaciones y asignación de monitores.  
+El sistema está formado por:
+</p>
+<ul>
+    <li>Frontend móvil en <strong>Flutter</strong> (Android / iOS).</li>
+    <li>Backend en <strong>Node.js</strong> con API REST.</li>
+    <li>Base de Datos en <strong>SQL Server</strong>.</li>
+</ul>
+
+<hr>
+
+<h2 class="section-title">2. Alcance</h2>
+
+<h3>2.1 Alcance Incluido (In-Scope)</h3>
+<ul>
+    <li>Validación de autenticación y roles.</li>
+    <li>Registro de asistencia mediante QR.</li>
+    <li>Evaluaciones de limpieza (criterios, detalles, calificaciones).</li>
+    <li>Creación y consulta de reportes disciplinarios.</li>
+    <li>Gestión de amonestaciones.</li>
+    <li>Gestión de monitores.</li>
+    <li>Pruebas de API (funcionales e integración).</li>
+    <li>Pruebas de UI/UX en Android e iOS.</li>
+    <li>Pruebas de regresión.</li>
+</ul>
+
+<h3>2.2 Alcance Excluido (Out-of-Scope)</h3>
+<ul>
+    <li>Pruebas de estrés masivo o rendimiento extremo.</li>
+    <li>Pruebas de penetración avanzada.</li>
+    <li>Integración con sistemas externos no incluidos por ULV.</li>
+</ul>
+
+<hr>
+
+<h2 class="section-title">3. Estrategia de Pruebas</h2>
+
+<h3>3.1 Objetivos</h3>
+<ul>
+    <li>Confirmar que la aplicación cumple con los requisitos funcionales.</li>
+    <li>Verificar que los diferentes roles tienen acceso correcto según permisos.</li>
+    <li>Validar el correcto funcionamiento en Android e iOS.</li>
+    <li>Asegurar la integridad de los datos.</li>
+    <li>Detectar defectos antes de liberar una versión estable.</li>
+</ul>
+
+<h3>3.2 Supuestos</h3>
+<ul>
+    <li>El backend estará operativo durante las pruebas.</li>
+    <li>Habrá datos de prueba precargados.</li>
+    <li>Se dispondrá de cuentas de prueba por rol.</li>
+    <li>Habrá dispositivos Android e iOS para pruebas reales.</li>
+</ul>
+
+<h3>3.3 Manejo de Datos</h3>
+<ul>
+    <li>Se usarán datos no sensibles creados específicamente para pruebas.</li>
+    <li>Durante UAT se podrán usar casos reales autorizados por el preceptor.</li>
+</ul>
+
+<h3>3.4 Niveles de Prueba</h3>
+<table>
+    <tr>
+        <th>Tipo de Prueba</th>
+        <th>Descripción</th>
+        <th>Responsable</th>
+    </tr>
+    <tr>
+        <td>Unitarias</td>
+        <td>Funciones internas del backend y de la app</td>
+        <td>Desarrollo</td>
+    </tr>
+    <tr>
+        <td>Funcionales</td>
+        <td>Validación completa de funcionalidades</td>
+        <td>QA</td>
+    </tr>
+    <tr>
+        <td>Integración</td>
+        <td>Pruebas cliente-servidor</td>
+        <td>QA / Desarrollo</td>
+    </tr>
+    <tr>
+        <td>UAT</td>
+        <td>Pruebas de aceptación por usuarios reales</td>
+        <td>Preceptor / Monitores</td>
+    </tr>
+    <tr>
+        <td>Regresión</td>
+        <td>Validación tras cambios o nuevas versiones</td>
+        <td>QA</td>
+    </tr>
+</table>
+
+<h3>3.5 Pruebas Unitarias</h3>
+<p>Se evaluarán:</p>
+<ul>
+    <li>Autenticación.</li>
+    <li>Validación de QR.</li>
+    <li>Generación de reportes.</li>
+    <li>Cálculo de calificaciones.</li>
+    <li>Lógica de negocio en backend.</li>
+</ul>
+
+<h4>Participantes</h4>
+<ul>
+    <li><strong>Responsable:</strong> Equipo de desarrollo.</li>
+</ul>
+
+<h3>3.6 Pruebas Funcionales</h3>
+<ul>
+    <li>Login</li>
+    <li>Registro de asistencia</li>
+    <li>Evaluaciones de limpieza</li>
+    <li>Reportes disciplinarios</li>
+    <li>Amonestaciones</li>
+    <li>Monitores</li>
+    <li>Estadísticas</li>
+</ul>
+
+<h4>Participantes</h4>
+<ul>
+    <li><strong>Responsable:</strong> QA Tester</li>
+</ul>
+
+<h3>3.7 Pruebas de Aceptación (UAT)</h3>
+<p>Se probarán los flujos completos del sistema:</p>
+<ul>
+    <li>Flujo de estudiante</li>
+    <li>Flujo de monitor</li>
+    <li>Flujo de preceptor</li>
+    <li>Sesiones reales de asistencia, limpiezas y reportes</li>
+</ul>
+
+<h4>Participantes</h4>
+<ul>
+    <li><strong>Responsable:</strong> Preceptor HVU</li>
+    <li><strong>Ejecutores:</strong> Monitores</li>
+</ul>
+
+<h3>3.8 Pruebas de Regresión</h3>
+<p>Se evaluarán funciones ya implementadas para asegurar que no se rompan tras actualizaciones del sistema.</p>
+
+<hr>
+
+<h2 class="section-title">4. Estrategia de Ejecución</h2>
+
+<h3>4.1 Criterios de Entrada</h3>
+
+<table>
+    <tr>
+        <th>Criterio</th>
+        <th>Equipo QA</th>
+        <th>Equipo Técnico</th>
+        <th>Notas</th>
+    </tr>
+    <tr>
+        <td>Ambiente disponible</td>
+        <td>✔</td>
+        <td>✔</td>
+        <td>Servidor activo</td>
+    </tr>
+    <tr>
+        <td>Datos de prueba cargados</td>
+        <td>✔</td>
+        <td>✔</td>
+        <td>Usuarios por rol listos</td>
+    </tr>
+    <tr>
+        <td>Backend funcional</td>
+        <td>—</td>
+        <td>✔</td>
+        <td>Sin errores</td>
+    </tr>
+    <tr>
+        <td>Build iOS y Android</td>
+        <td>✔</td>
+        <td>✔</td>
+        <td>Compilación estable</td>
+    </tr>
+    <tr>
+        <td>Casos de prueba aprobados</td>
+        <td>✔</td>
+        <td>—</td>
+        <td>Documentados</td>
+    </tr>
+</table>
+
+<h3>4.2 Criterios de Salida</h3>
+
+<table>
+    <tr>
+        <th>Criterio</th>
+        <th>QA</th>
+        <th>Técnico</th>
+        <th>Notas</th>
+    </tr>
+    <tr>
+        <td>100% de casos ejecutados</td>
+        <td>✔</td>
+        <td>—</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>90% aprobados</td>
+        <td>✔</td>
+        <td>—</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Sin defectos críticos</td>
+        <td>✔</td>
+        <td>✔</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Defectos documentados</td>
+        <td>✔</td>
+        <td>—</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Reporte final entregado</td>
+        <td>✔</td>
+        <td>—</td>
+        <td></td>
+    </tr>
+</table>
+
+<h3>4.3 Validación y Gestión de Defectos</h3>
+
+<p>Los defectos serán clasificados según severidad:</p>
+
+<ul>
+    <li><strong>Crítico:</strong> Bloquea la funcionalidad principal.</li>
+    <li><strong>Alto:</strong> Afecta funciones importantes.</li>
+    <li><strong>Medio:</strong> Existe workaround.</li>
+    <li><strong>Bajo:</strong> Error visual o menor.</li>
+</ul>
+
+<p>Los defectos deberán incluir:</p>
+<ul>
+    <li>Descripción</li>
+    <li>Severidad</li>
+    <li>Pasos para reproducir</li>
+    <li>Resultado esperado</li>
+    <li>Resultado obtenido</li>
+    <li>Evidencia</li>
+</ul>
+
+<hr>
+
+<h2 class="section-title">5. Requerimientos de Ambiente</h2>
+
+<h3>5.1 Ambientes de Prueba</h3>
+
+<table>
+<tr><th>Componente</th><th>Especificación</th></tr>
+<tr><td>Backend</td><td>Node.js 18+, Express, JWT</td></tr>
+<tr><td>Base de Datos</td><td>SQL Server</td></tr>
+<tr><td>App Mobile</td><td>Flutter 3.x</td></tr>
+<tr><td>Android</td><td>Android 9 o superior</td></tr>
+<tr><td>iOS</td><td>iOS 14 o superior</td></tr>
+<tr><td>Red</td><td>Internet / Red ULV</td></tr>
+</table>
+
+<hr>
+
+<h2 class="section-title">6. Áreas Impactadas</h2>
+
+<table>
+<tr><th>Área</th><th>Responsable</th><th>Testers</th></tr>
+<tr><td>HVU Dormitorio</td><td>Preceptor General</td><td>Monitores</td></tr>
+<tr><td>Coordinación de Ingeniería</td><td>Coordinador del Proyecto</td><td>Equipo QA</td></tr>
+<tr><td>Desarrollo</td><td>Lead Developer</td><td>Desarrolladores</td></tr>
+</table>
+
+<hr>
+
+<h2 class="section-title">7. Dependencias</h2>
+<ul>
+    <li>Conectividad estable.</li>
+    <li>Servidor en ejecución.</li>
+    <li>Acceso a dispositivos Android e iOS.</li>
+    <li>Datos controlados para pruebas.</li>
+    <li>Versiones actualizadas de la app.</li>
+</ul>
+
+<hr>
+
+<p class="note">Fin del Documento de Plan de Pruebas — Gestión Dormitorios HVU-ULV.</p>
+
+</body>
+</html>
